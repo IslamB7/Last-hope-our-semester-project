@@ -1,0 +1,76 @@
+
+Logic/UnitService.cs,80
+using System;1,0
+public enum UnitStatus3,15
+    Available,5,40
+    Busy6,55
+
+ConsoleMenu.cs,99
+using System;1,0
+namespace ResQFlow.UI;UI3,15
+class ConsoleMenu 5,39
+    public void Run(7,60
+
+Entities/Dispatcher.cs,33
+    public class Dispatcher3,30
+
+Entities/Incident.cs,32
+    public class Incident(3,30
+
+Entities/IncidentPriority.cs,129
+     public enum IncidentPriority3,30
+          Low,5,71
+          Medium,6,86
+          High,7,104
+          Critical8,120
+
+Entities/IncidentStatus.cs,111
+     public enum IncidentStatus3,30
+          Incoming,5,69
+          Active,6,89
+          Completed7,107
+
+Entities/IncidentType.cs,95
+    public enum IncidentType3,30
+        Medical,5,65
+        Fire,6,82
+        Police7,96
+
+Entities/Station.cs,30
+    public class Station4,31
+
+Entities/UnitStatus.cs,74
+    public enum UnitStatus3,30
+        Available,5,63
+        Busy6,82
+
+Program.cs,105
+using System;2,1
+namespace ResQFlow4,16
+    internal class Program6,37
+        static void Main(8,70
+
+UI/ConsoleMenu.cs,97
+using System;1,0
+class ConsoleMenu 3,15
+    static void Main(5,36
+    static void Run(10,104
+
+obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs,60
+using System;2,22
+using System.Reflection;Reflection3,37
+
+obj/Debug/net8.0/ResQFlow.AssemblyInfo.cs,64
+using System;10,358
+using System.Reflection;Reflection11,372
+
+obj/Debug/net8.0/ResQFlow.GlobalUsings.g.cs,342
+global using global::System;2,21
+global using global::System.Collections.Generic;Generic3,50
+global using global::System.IO;IO4,99
+global using global::System.Linq;Linq5,131
+global using global::System.Net.Http;Http6,165
+global using global::System.Threading;Threading7,203
+global using global::System.Threading.Tasks;Tasks8,242
+
+UI/ConsoleUI.cs,0

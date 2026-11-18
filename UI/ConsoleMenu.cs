@@ -14,7 +14,7 @@ class ConsoleMenu {
 
         [1] Register New Incident
         [2] View Active Incidents
-        [3] View Available Units
+        [3] View Emergency Units
         [4] View Completed Incidents
         [5] Help
         [6] End Shift
@@ -59,7 +59,7 @@ class ConsoleMenu {
             break;
 
             case 4:
-            Console.WriteLine("'View Available Units' selected");
+            Console.WriteLine("'View Emergecy Units' selected");
             break;
 
             case 5:
