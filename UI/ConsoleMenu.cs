@@ -16,7 +16,7 @@ class ConsoleMenu {
         Menu:
 
         [1] Register New Incident
-        [2] View Active Incidents
+        [2] View Incidents
         [3] View Available Units
         [4] View Completed Incidents
         [5] Help
