@@ -6,9 +6,9 @@ public class UnitService
 {
 		public List<EmergencyUnit> Units { get; } = new()
 	{
-		new EmergencyUnit(1, "Test1", "Ambulance", UnitStatus.Available),
-		new EmergencyUnit(2, "Test2", "FireTruck", UnitStatus.Busy),
-		new EmergencyUnit(3, "Test3", "PoliceCar", UnitStatus.Available)
+		new EmergencyUnit { Id = 1, Name = "Test1", Type = UnitType.Ambulance, Status = UnitStatus.Available },
+		new EmergencyUnit { Id = 2, Name = "Test2", Type = UnitType.FireTruck, Status = UnitStatus.Busy },
+		new EmergencyUnit { Id = 3, Name = "Test3", Type = UnitType.PoliceCar, Status = UnitStatus.Available }
 	};
 
 		public List<EmergencyUnit> GetAvailableUnits() =>
