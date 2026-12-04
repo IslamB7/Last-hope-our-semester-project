@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using ResQFlow.Entities;
 
-namespace ResQFlow
+namespace ResQFlow.UI
 {
-    class Program
+    class UnitDisplay
     {
         static void DisplayUnits(string[] args)
         {
@@ -19,7 +19,7 @@ namespace ResQFlow
                 new EmergencyUnit
                 {
                     Id = 2,
-                    Name = "Firetruck 1",
+                    Name = "FireTruck 1",
                     Type = UnitType.Firetruck,
                     Status = UnitStatus.Busy
                 },
