@@ -1,10 +1,16 @@
 using System;
-
-namespace ResQFlow.UI;
+using ResQFlow.Logic;
 
 class ConsoleMenu {
 
-    public void Run() {
+    static IncidentService incidentService = new IncidentService();
+
+    static void Main(string[] args)
+    {
+        Run(args);
+    }
+
+    static void Run(string[] args) {
 
     Console.WriteLine("""
         Menu:
@@ -15,6 +21,8 @@ class ConsoleMenu {
         [4] View Completed Incidents
         [5] Help
         [6] End Shift
+        [7] Dispatch Unit
+        [8] Complete Incident
 
         """);
 
@@ -25,10 +33,13 @@ class ConsoleMenu {
 
         do {
             Console.Write("Enter a number from the menu: ");
-            
-            correct = int.TryParse(Console.ReadLine(), out menuChoice);
+            try {
+                menuChoice = int.Parse(Console.ReadLine());
+            }
+            catch (FormatException) {
+            }
 
-            if (!correct || menuChoice < 1 || menuChoice > 6) {
+            if (menuChoice < 1 || menuChoice > 8) {
                 Console.WriteLine("Invalid input - try again");
                 correct = false;
             } else {
@@ -49,11 +60,11 @@ class ConsoleMenu {
             break;
 
             case 3:
-            Console.WriteLine("'View Available Units' selected");
+            Console.WriteLine("'View Completed Incidents' selected");
             break;
 
             case 4:
-            Console.WriteLine("'View Completed Incidents' selected");
+            Console.WriteLine("'View Available Units' selected");
             break;
 
             case 5:
@@ -62,6 +73,31 @@ class ConsoleMenu {
 
             case 6:
             Console.WriteLine("'End Shift' selected");
+            break;
+
+            case 7:
+            Console.WriteLine("'Dispatch Unit' selected");
+            foreach (Incident incident in incidentService.GetActiveIncidents())
+                            Console.WriteLine($"ID: {incident.Id}");
+            
+                        Console.Write("Enter incident ID: ");
+                        int id = int.TryParse(Console.ReadLine();
+            
+                        bool success = choice == 6 ? incidentService.DispatchUnit(id) : incidentService.CompleteIncident(id);
+                        Console.WriteLine(success ? "Success!" : "Failed.");
+            break;
+
+            case 8:
+            Console.WriteLine("'Complete Incident' selected");
+            foreach (Incident incident in incidentService.GetActiveIncidents())
+                            Console.WriteLine($"ID: {incident.Id}");
+            
+                        Console.Write("Enter incident ID: ");
+                        int id = int.TryParse(Console.ReadLine();
+            
+                        bool success = choice == 7 ? incidentService.DispatchUnit(id) : incidentService.CompleteIncident(id);
+            
+                        Console.WriteLine(success ? "Success!" : "Failed.");
             break;
         }
     }
