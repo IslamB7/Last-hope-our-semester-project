@@ -1,12 +1,12 @@
 using System;
 
-namespace ResQFlow.UI;
+class ConsoleMenu
+{
 
-class ConsoleMenu {
+		public void Run()
+		{
 
-    public void Run() {
-
-    Console.WriteLine("""
+				Console.WriteLine("""
         Menu:
 
         [1] Register New Incident
@@ -18,51 +18,57 @@ class ConsoleMenu {
 
         """);
 
-    static int MenuSelection() {
+				static int MenuSelection()
+				{
 
-        bool correct = true;
-        int menuChoice = 0;
+						bool correct = true;
+						int menuChoice = 0;
 
-        do {
-            Console.Write("Enter a number from the menu: ");
-            
-            correct = int.TryParse(Console.ReadLine(), out menuChoice);
+						do
+						{
+								Console.Write("Enter a number from the menu: ");
 
-            if (!correct || menuChoice < 1 || menuChoice > 6) {
-                Console.WriteLine("Invalid input - try again");
-                correct = false;
-            } else {
-                correct = true;
-            }
-        } while (correct == false);
+								correct = int.TryParse(Console.ReadLine(), out menuChoice);
 
-        return menuChoice;
-    }
+								if (!correct || menuChoice < 1 || menuChoice > 6)
+								{
+										Console.WriteLine("Invalid input - try again");
+										correct = false;
+								}
+								else
+								{
+										correct = true;
+								}
+						} while (correct == false);
 
-        switch (MenuSelection()) {
-            case 1:
-            Console.WriteLine("'Register New Incident' selected");
-            break;
+						return menuChoice;
+				}
 
-            case 2:
-            Console.WriteLine("'View Active Incidents' selected");
-            break;
+				switch (MenuSelection())
+				{
+						case 1:
+								Console.WriteLine("'Register New Incident' selected");
+								break;
 
-            case 3:
-            Console.WriteLine("'View Emergency Units' selected");
-            break;
+						case 2:
+								Console.WriteLine("'View Active Incidents' selected");
+								break;
 
-            case 4:
-            Console.WriteLine("'View Completed Incidents' selected");
-            break;
+						case 3:
+								Console.WriteLine("'View Emergency Units' selected");
+								break;
 
-            case 5:
-            Console.WriteLine("'Help' selected");
-            break;
+						case 4:
+								Console.WriteLine("'View Completed Incidents' selected");
+								break;
 
-            case 6:
-            Console.WriteLine("'End Shift' selected");
-            break;
-        }
-    }
+						case 5:
+								Console.WriteLine("'Help' selected");
+								break;
+
+						case 6:
+								Console.WriteLine("'End Shift' selected");
+								break;
+				}
+		}
 }

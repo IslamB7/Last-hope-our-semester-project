@@ -1,20 +1,6 @@
 
-ConsoleMenu.cs,99
-using System;1,0
-namespace ResQFlow.UI;UI3,15
-class ConsoleMenu 5,39
-    public void Run(7,60
-
 Entities/Dispatcher.cs,33
     public class Dispatcher3,30
-
-Entities/DisplayUnits.cs,192
-using System;1,0
-using System.Collections.Generic;Generic2,15
-using ResQFlow.Entities;Entities3,50
-namespace ResQFlow5,78
-    class Program7,101
-        static void DisplayUnits(9,127
 
 Entities/EmergencyUnit.cs,36
     public class EmergencyUnit3,32
@@ -90,3 +76,14 @@ namespace ResQFlow.UI;UI5,74
 class ConsoleMenu 7,98
     static void Main(9,119
 static void Run(14,173
+
+ConsoleMenu.cs,65
+using System;1,0
+class ConsoleMenu3,15
+		public void Run(6,36
+
+Entities/DisplayUnits.cs,122
+using System;1,0
+using System.Collections.Generic;Generic2,15
+		class Program6,84
+				static void DisplayUnits(8,106
