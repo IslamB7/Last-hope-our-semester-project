@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ResQFlow")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+22313fc0e7e4dc7ed0d819e7267984f5a5509987")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d88765203bc6d2d0da39f4aed6f195c94d16d12b")]
 [assembly: System.Reflection.AssemblyProductAttribute("ResQFlow")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ResQFlow")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

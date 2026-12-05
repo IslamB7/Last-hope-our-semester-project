@@ -4,22 +4,18 @@ using ResQFlow.Entities;
 
 namespace ResQFlow.UI;
 
-class ConsoleMenu {
-
-    static void Main(string[] args)
-{
-		Run(args);
-}
-
-static void Run(string[] args)
+class ConsoleMenu
 {
 
-		var unitViews = new UnitViews();
+		static void Run(string[] args)
+		{
 
-		List<EmergencyUnit> availableUnits = new();
-		List<EmergencyUnit> busyUnits = new();
+				var unitViews = new UnitViews();
 
-		Console.WriteLine("""
+				List<EmergencyUnit> availableUnits = new();
+				List<EmergencyUnit> busyUnits = new();
+
+				Console.WriteLine("""
         Menu:
 
         [1] Register New Incident
@@ -31,55 +27,63 @@ static void Run(string[] args)
 
         """);
 
-    static int MenuSelection() {
+				static int MenuSelection()
+				{
 
-        bool correct = true;
-        int menuChoice = 0;
+						bool correct = true;
+						int menuChoice = 0;
 
-        do {
-            Console.Write("Enter a number from the menu: ");
-            try {
-                menuChoice = int.Parse(Console.ReadLine());
-            }
-            catch (FormatException) {
-            }
+						do
+						{
+								Console.Write("Enter a number from the menu: ");
+								try
+								{
+										menuChoice = int.Parse(Console.ReadLine());
+								}
+								catch (FormatException)
+								{
+								}
 
-            if (menuChoice < 1 || menuChoice > 6) {
-                Console.WriteLine("Invalid input - try again");
-                correct = false;
-            } else {
-                correct = true;
-            }
-        } while (correct == false);
+								if (menuChoice < 1 || menuChoice > 6)
+								{
+										Console.WriteLine("Invalid input - try again");
+										correct = false;
+								}
+								else
+								{
+										correct = true;
+								}
+						} while (correct == false);
 
-        return menuChoice;
-    }
+						return menuChoice;
+				}
 
-    switch (MenuSelection()) {
-        case 1:
-            Console.WriteLine("'Register New Incident' selected");
-            break;
+				switch (MenuSelection())
+				{
+						case 1:
+								Console.WriteLine("'Register New Incident' selected");
+								break;
 
-        case 2:
-            Console.WriteLine("'View Active Incidents' selected");
-            break;
+						case 2:
+								Console.WriteLine("'View Active Incidents' selected");
+								break;
 
-        case 3:
-	    Console.WriteLine("'View Emergecy Units' selected");
-	    unitViews.ShowUnits(availableUnits, busyUnits);
-            break;
+						case 3:
+								Console.WriteLine("'View Emergecy Units' selected");
+								unitViews.ShowUnits(availableUnits, busyUnits);
+								break;
 
-	case 4:
-            Console.WriteLine("'View Completed Incidents' selected");
-            break;
+						case 4:
+								Console.WriteLine("'View Completed Incidents' selected");
+								break;
 
-        case 5:
-            Console.WriteLine("'Help' selected");
-            break;
+						case 5:
+								Console.WriteLine("'Help' selected");
+								break;
 
-        case 6:
-            Console.WriteLine("'End Shift' selected");
-            break;
-    }
-    }
+						case 6:
+								Console.WriteLine("'End Shift' selected");
+								break;
+				}
+		}
 }
