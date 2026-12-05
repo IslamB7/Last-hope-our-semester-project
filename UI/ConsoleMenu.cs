@@ -3,16 +3,18 @@ using ResQFlow.UI;
 using ResQFlow.Logic;
 using ResQFlow.Entities;
 
-class ConsoleMenu {
-    //Creates a shared IncidentService for the whole dispatcher's shift, to be able to use the same incidents list
-    static IncidentService incidentService = new IncidentService();
-    static void Main(string[] args)
-    {
-        Run(args);
-    }
-    static void Run(string[] args) {
+class ConsoleMenu
+{
+		//Creates a shared IncidentService for the whole dispatcher's shift, to be able to use the same incidents list
+		static IncidentService incidentService = new IncidentService();
+		static void Main(string[] args)
+		{
+				Run(args);
+		}
+		static void Run(string[] args)
+		{
 
-    Console.WriteLine("""
+				Console.WriteLine("""
         Menu:
 
         [1] Register New Incident
@@ -24,61 +26,58 @@ class ConsoleMenu {
 
         """);
 
-    static int MenuSelection() {
+				static int MenuSelection()
+				{
 
-        bool correct = true;
-        int menuChoice = 0;
+						bool valid;
+						int menuChoice;
 
-        do {
-            Console.Write("Enter a number from the menu: ");
-            try {
-                menuChoice = int.Parse(Console.ReadLine());
-            }
-            catch (FormatException) {
-            }
+						do
+						{
+								Console.Write("Enter a number from the menu: ");
+								valid = int.TryParse(Console.ReadLine(), out menuChoice) && menuChoice >= 1 && menuChoice <= 6;
 
-            if (menuChoice < 1 || menuChoice > 6) {
-                Console.WriteLine("Invalid input - try again");
-                correct = false;
-            } else {
-                correct = true;
-            }
-        } while (correct == false);
+								if (!valid)
+								{
+										Console.WriteLine("Invalid input - try again");
+								}
+						} while (!valid);
 
-        return menuChoice;
-    }
+						return menuChoice;
+				}
 
-        switch (MenuSelection()) {
-            case 1:
-            Console.WriteLine("'Register New Incident' selected");
-            //Creates the user interface to collect information from the user, for each new selection of this case
-            ConsoleUI consoleUI = new ConsoleUI();
-            //Creates a new incident with the information given by the dispatcher
-            Incident incident = consoleUI.RegisterNewIncident();
-            //Stores the returned incident in incident list and gives it an id
-            incidentService.AddIncident(incident);
-            Console.WriteLine("Incident ID: " + incident.Id);
-            break;
+				switch (MenuSelection())
+				{
+						case 1:
+								Console.WriteLine("'Register New Incident' selected");
+								//Creates the user interface to collect information from the user, for each new selection of this case
+								ConsoleUI consoleUI = new ConsoleUI();
+								//Creates a new incident with the information given by the dispatcher
+								Incident incident = consoleUI.RegisterNewIncident();
+								//Stores the returned incident in incident list and gives it an id
+								incidentService.AddIncident(incident);
+								Console.WriteLine("Incident ID: " + incident.Id);
+								break;
 
-            case 2:
-            Console.WriteLine("'View Active Incidents' selected");
-            break;
+						case 2:
+								Console.WriteLine("'View Active Incidents' selected");
+								break;
 
-            case 3:
-            Console.WriteLine("'View Completed Incidents' selected");
-            break;
+						case 3:
+								Console.WriteLine("'View Completed Incidents' selected");
+								break;
 
-            case 4:
-            Console.WriteLine("'View Available Units' selected");
-            break;
+						case 4:
+								Console.WriteLine("'View Available Units' selected");
+								break;
 
-            case 5:
-            Console.WriteLine("'Help' selected");
-            break;
+						case 5:
+								Console.WriteLine("'Help' selected");
+								break;
 
-            case 6:
-            Console.WriteLine("'End Shift' selected");
-            break;
-        }
-    }
+						case 6:
+								Console.WriteLine("'End Shift' selected");
+								break;
+				}
+		}
 }
