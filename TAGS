@@ -1,89 +1,0 @@
-
-Entities/Dispatcher.cs,33
-    public class Dispatcher3,30
-
-Entities/EmergencyUnit.cs,36
-    public class EmergencyUnit3,32
-
-Entities/IncidentStatus.cs,111
-     public enum IncidentStatus3,30
-          Incoming,5,69
-          Active,6,89
-          Completed7,107
-
-Entities/IncidentType.cs,95
-    public enum IncidentType3,30
-        Medical,5,65
-        Fire,6,82
-        Police7,96
-
-Entities/Station.cs,30
-    public class Station4,31
-
-Entities/UnitStatus.cs,74
-    public enum UnitStatus3,30
-        Available,5,63
-        Busy6,82
-
-Entities/UnitType.cs,102
-    public enum UnitType3,36
-        Ambulance,5,69
-        FireTruck,6,89
-        PoliceCar7,109
-
-Logic/UnitService.cs,105
-using ResQFlow.Entities;Entities1,0
-namespace ResQFlow.Logic;Logic3,26
-public class UnitService5,53
-
-Program.cs,105
-using System;2,1
-namespace ResQFlow4,16
-    internal class Program6,37
-        static void Main(8,70
-
-UI/UnitViews.cs,146
-using System;1,0
-using ResQFlow.Entities;Entities2,14
-namespace ResQFlow.UI;UI4,40
-public class UnitViews6,64
-		public void ShowUnits(8,89
-
-obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs,60
-using System;2,22
-using System.Reflection;Reflection3,37
-
-obj/Debug/net8.0/ResQFlow.AssemblyInfo.cs,64
-using System;10,358
-using System.Reflection;Reflection11,372
-
-obj/Debug/net8.0/ResQFlow.GlobalUsings.g.cs,342
-global using global::System;2,21
-global using global::System.Collections.Generic;Generic3,50
-global using global::System.IO;IO4,99
-global using global::System.Linq;Linq5,131
-global using global::System.Net.Http;Http6,165
-global using global::System.Threading;Threading7,203
-global using global::System.Threading.Tasks;Tasks8,242
-
-UI/ConsoleUI.cs,0
-
-UI/ConsoleMenu.cs,211
-using System;1,0
-using System.Collections.Generic;Generic2,14
-using ResQFlow.Entities;Entities3,48
-namespace ResQFlow.UI;UI5,74
-class ConsoleMenu 7,98
-    static void Main(9,119
-static void Run(14,173
-
-ConsoleMenu.cs,65
-using System;1,0
-class ConsoleMenu3,15
-		public void Run(6,36
-
-Entities/DisplayUnits.cs,122
-using System;1,0
-using System.Collections.Generic;Generic2,15
-		class Program6,84
-				static void DisplayUnits(8,106
