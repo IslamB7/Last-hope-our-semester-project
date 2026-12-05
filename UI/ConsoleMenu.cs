@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using ResQFlow.Logic;
 using ResQFlow.Entities;
 
 namespace ResQFlow.UI;
@@ -6,15 +8,21 @@ namespace ResQFlow.UI;
 class ConsoleMenu
 {
 
-		static void Run(string[] args)
+		private readonly UnitService _unitService;
+		private readonly UnitViews _unitViews;
+
+		public ConsoleMenu(UnitService unitService, UnitViews unitViews)
 		{
+				_unitService = unitService;
+				_unitViews = unitViews;
+		}
+		public void Run()
+		{
+				bool running = true;
 
-				var unitViews = new UnitViews();
-
-				List<EmergencyUnit> availableUnits = new();
-				List<EmergencyUnit> busyUnits = new();
-
-				Console.WriteLine("""
+				while (running)
+				{
+						Console.WriteLine("""
         Menu:
 
         [1] Register New Incident
@@ -26,63 +34,66 @@ class ConsoleMenu
 
         """);
 
-				static int MenuSelection()
-				{
-
-						bool correct = true;
-						int menuChoice = 0;
-
-						do
+						private int MenuSelection()
 						{
-								Console.Write("Enter a number from the menu: ");
-								try
+
+								bool correct = true;
+								int menuChoice = 0;
+
+								do
 								{
-										menuChoice = int.Parse(Console.ReadLine());
-								}
-								catch (FormatException)
-								{
-								}
+										Console.Write("Enter a number from the menu: ");
+										try
+										{
+												menuChoice = int.Parse(Console.ReadLine());
+										}
+										catch (FormatException)
+										{
+										}
 
-								if (menuChoice < 1 || menuChoice > 6)
-								{
-										Console.WriteLine("Invalid input - try again");
-										correct = false;
-								}
-								else
-								{
-										correct = true;
-								}
-						} while (correct == false);
+										if (menuChoice < 1 || menuChoice > 6)
+										{
+												Console.WriteLine("Invalid input - try again");
+												correct = false;
+										}
+										else
+										{
+												correct = true;
+										}
+								} while (correct == false);
 
-						return menuChoice;
-				}
+								return menuChoice;
+						}
 
-				switch (MenuSelection())
-				{
-						case 1:
-								Console.WriteLine("'Register New Incident' selected");
-								break;
+						switch (MenuSelection())
+						{
+								case 1:
+										Console.WriteLine("'Register New Incident' selected");
+										break;
 
-						case 2:
-								Console.WriteLine("'View Active Incidents' selected");
-								break;
+								case 2:
+										Console.WriteLine("'View Active Incidents' selected");
+										break;
 
-						case 3:
-								Console.WriteLine("'View Emergecy Units' selected");
-								unitViews.ShowUnits(availableUnits, busyUnits);
-								break;
+								case 3:
+										Console.WriteLine("'View Emergency Units' selected");
+										List<EmergencyUnit> availableUnits = _unitService.GetAvailableUnits();
+										List<EmergencyUnit> busyUnits = _unitService.GetBusyUnits();
+										_unitViews.ShowUnits(availableUnits, busyUnits);
+										break;
+								case 4:
+										Console.WriteLine("'View Completed Incidents' selected");
+										break;
 
-						case 4:
-								Console.WriteLine("'View Completed Incidents' selected");
-								break;
+								case 5:
+										Console.WriteLine("'Help' selected");
+										break;
 
-						case 5:
-								Console.WriteLine("'Help' selected");
-								break;
-
-						case 6:
-								Console.WriteLine("'End Shift' selected");
-								break;
+								case 6:
+										Console.WriteLine("'End Shift' selected");
+										running = false;
+										break;
+						}
 				}
 		}
 }

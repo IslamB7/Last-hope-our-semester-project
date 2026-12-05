@@ -18,8 +18,8 @@ namespace ResQFlow.Entities
 				new EmergencyUnit
 				{
 					Id = 2,
-					Name = "Firetruck 1",
-					Type = UnitType.Firetruck,
+					Name = "FireTruck 1",
+					Type = UnitType.FireTruck,
 					Status = UnitStatus.Busy
 				},
 				new EmergencyUnit
