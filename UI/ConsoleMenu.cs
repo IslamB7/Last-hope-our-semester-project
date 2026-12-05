@@ -1,15 +1,25 @@
 using System;
+using System.Collections.Generic;
+using ResQFlow.Entities;
+
+namespace ResQFlow.UI;
 
 class ConsoleMenu {
 
     static void Main(string[] args)
-    {
-        Run(args);
-    }
+{
+		Run(args);
+}
 
-    static void Run(string[] args) {
+static void Run(string[] args)
+{
 
-    Console.WriteLine("""
+		var unitViews = new UnitViews();
+
+		List<EmergencyUnit> availableUnits = new();
+		List<EmergencyUnit> busyUnits = new();
+
+		Console.WriteLine("""
         Menu:
 
         [1] Register New Incident
@@ -45,30 +55,31 @@ class ConsoleMenu {
         return menuChoice;
     }
 
-        switch (MenuSelection()) {
-            case 1:
+    switch (MenuSelection()) {
+        case 1:
             Console.WriteLine("'Register New Incident' selected");
             break;
 
-            case 2:
+        case 2:
             Console.WriteLine("'View Active Incidents' selected");
             break;
 
-            case 3:
+        case 3:
+	    Console.WriteLine("'View Emergecy Units' selected");
+	    unitViews.ShowUnits(availableUnits, busyUnits);
+            break;
+
+	case 4:
             Console.WriteLine("'View Completed Incidents' selected");
             break;
 
-            case 4:
-            Console.WriteLine("'View Emergecy Units' selected");
-            break;
-
-            case 5:
+        case 5:
             Console.WriteLine("'Help' selected");
             break;
 
-            case 6:
+        case 6:
             Console.WriteLine("'End Shift' selected");
             break;
-        }
+    }
     }
 }
