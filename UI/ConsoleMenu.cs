@@ -69,6 +69,13 @@ class ConsoleMenu
 						{
 								case 1:
 										Console.WriteLine("'Register New Incident' selected");
+										//Creates the user interface to collect information from the user, for each new selection of this case
+										ConsoleUI consoleUI = new ConsoleUI();
+										//Creates a new incident with the information given by the dispatcher
+										Incident incident = consoleUI.RegisterNewIncident();
+										//Stores the returned incident in incident list and gives it an id
+										incidentService.AddIncident(incident);
+										Console.WriteLine("Incident ID: " + incident.Id);
 										break;
 
 								case 2:
