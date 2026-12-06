@@ -24,7 +24,7 @@ namespace ResQFlow.UI
         // summary
         public static void ShowShiftSummary(IncidentService incidentService)
         {
-            List<Incident> all = incidentService.GetAllIncidents();
+            List<Incident> all = incidentService.GetAllIncidents(); //remember to add method in logic
 
             int registered = all.Count;
             int completed = all.Count(i => i.Status == IncidentStatus.Completed);
