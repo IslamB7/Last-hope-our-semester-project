@@ -13,7 +13,7 @@ public class IncidentViews
     {
         _incidentService = incidentService;
     }
-    
+
     public List<Incident> GetIncidentsByStatus(IncidentStatus status) //the method to get the filtered incidents
     {
         List<Incident> allIncidents = _incidentService.GetActiveIncidents(); //gets the incidents from IncidentService, so all incidents that are registered
@@ -35,7 +35,7 @@ public class IncidentViews
 
         if (chosenIncidents.Count == 0) //in case the list is empty
         {
-            Console.WriteLine("No {status} incidents.");
+            Console.WriteLine($"No {status} incidents.");
         }
         else 
         {
@@ -61,5 +61,3 @@ public class IncidentViews
         DisplayIncidentsByStatus(IncidentStatus.Completed);
     }
 }
-
-
