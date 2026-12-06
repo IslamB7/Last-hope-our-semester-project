@@ -36,7 +36,7 @@ class ConsoleMenu
 
         """);
 
-						private int MenuSelection()
+						int MenuSelection()
 						{
 
 								bool correct = true;
