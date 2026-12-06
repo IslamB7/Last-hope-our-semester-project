@@ -14,6 +14,21 @@ public class IncidentViews
         _incidentService = incidentService;
     }
 
+    class IncidentComparer : IComparer<Incident> //class to compare the priorities of the issues
+    {
+        public int Compare(Incident x, Incident y)
+        {
+            int comparedByPriority = y.Priority.CompareTo(x.Priority); //because the enum is sorted from Low to Critical, the comparison has to be descending
+            int comparedById = x.Id.CompareTo(y.Id); //here the comparison is ascending, because the lower the Id the older the incident
+            
+            if (comparedByPriority != 0) //only if the priorities are not the same
+            {
+                return comparedByPriority;
+            }
+            return comparedById; //in case of the same priority, the incidents will be compared by their Id, so the older incident appears first
+        }
+    }
+    
     public List<Incident> GetIncidentsByStatus(IncidentStatus status) //the method to get the filtered incidents
     {
         List<Incident> allIncidents = _incidentService.GetActiveIncidents(); //gets the incidents from IncidentService, so all incidents that are registered
@@ -27,8 +42,13 @@ public class IncidentViews
                 filteringList.Add(incident); //add Incident to list, if it is of the right status
             }    
         }
+        IncidentComparer comparer = new IncidentComparer();
+        
+        filteringList.Sort(comparer);
+        
         return filteringList; //returns the filtered list
     }
+    
     public void DisplayIncidentsByStatus(IncidentStatus status) //the method for displaying the incidents by status
     {
         List<Incident> chosenIncidents = GetIncidentsByStatus(status); //stores the returned List in a variable
