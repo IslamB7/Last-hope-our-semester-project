@@ -10,7 +10,7 @@ class ConsoleMenu
         Menu:
 
         [1] Register New Incident
-        [2] View Active Incidents
+        [2] View Incidents
         [3] View Emergency Units
         [4] View Completed Incidents
         [5] Help
@@ -51,7 +51,7 @@ class ConsoleMenu
 								break;
 
 						case 2:
-								Console.WriteLine("'View Active Incidents' selected");
+								Console.WriteLine("'View Incidents' selected");
 								break;
 
 						case 3:
