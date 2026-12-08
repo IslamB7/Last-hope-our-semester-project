@@ -8,15 +8,19 @@ namespace ResQFlow.UI;
 class ConsoleMenu
 {
 		//Creates a shared IncidentService for the whole dispatcher's shift, to be able to use the same incidents list
-    	static IncidentService incidentService = new IncidentService();
+    	private static readonly IncidentService incidentService = new IncidentService();
 	
 		private readonly UnitService _unitService;
 		private readonly UnitViews _unitViews;
+		private readonly IncidentViews _incidentViews;
+ 	    private readonly ConsoleUI _consoleUI;
 
 		public ConsoleMenu(UnitService unitService, UnitViews unitViews)
 		{
 				_unitService = unitService;
 				_unitViews = unitViews;
+			   _incidentViews = new IncidentViews(incidentService);
+       		   _consoleUI = new ConsoleUI();
 		}
 		public void Run()
 		{
@@ -36,7 +40,7 @@ class ConsoleMenu
 
         """);
 
-						int MenuSelection()
+						int  menuChoice = MenuSelection();
 						{
 
 								bool correct = true;
