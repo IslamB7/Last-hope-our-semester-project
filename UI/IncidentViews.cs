@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using ResQFlow.Logic;
 using ResQFlow.Entities;
 
-namespace ResQFlow.UI
+namespace ResQFlow.UI;
 
 public class IncidentViews
 {
