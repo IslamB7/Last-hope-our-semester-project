@@ -92,8 +92,12 @@ class ConsoleMenu
 										Console.WriteLine("'View Emergency Units' selected");
 										List<EmergencyUnit> availableUnits = _unitService.GetAvailableUnits();
 										List<EmergencyUnit> busyUnits = _unitService.GetBusyUnits();
-										_unitViews.ShowUnits(availableUnits, busyUnits);
+										List<EmergencyUnit> ambulanceUnits = _unitService.GetAvailableByType(UnitType.Ambulance);
+										List<EmergencyUnit> fireTrucksUnits = _unitService.GetAvailableByType(UnitType.FireTruck);
+										List<EmergencyUnit> policeCarsUnits = _unitService.GetAvailableByType(UnitType.PoliceCar);
+										_unitViews.ShowUnits(availableUnits, busyUnits, ambulanceUnits, fireTrucksUnits, policeCarsUnits);
 										break;
+
 								case 4:
 										Console.WriteLine("'View Completed Incidents' selected");
 										break;
