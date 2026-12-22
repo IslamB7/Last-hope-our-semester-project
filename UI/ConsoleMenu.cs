@@ -8,19 +8,19 @@ namespace ResQFlow.UI;
 class ConsoleMenu
 {
 		//Creates a shared IncidentService for the whole dispatcher's shift, to be able to use the same incidents list
-    	private static readonly IncidentService incidentService = new IncidentService();
-	
+		private static readonly IncidentService incidentService = new IncidentService();
+
 		private readonly UnitService _unitService;
 		private readonly UnitViews _unitViews;
 		private readonly IncidentViews _incidentViews;
- 	    private readonly ConsoleUI _consoleUI;
+		private readonly ConsoleUI _consoleUI;
 
 		public ConsoleMenu(UnitService unitService, UnitViews unitViews)
 		{
 				_unitService = unitService;
 				_unitViews = unitViews;
-			   _incidentViews = new IncidentViews(incidentService);
-       		   _consoleUI = new ConsoleUI();
+				_incidentViews = new IncidentViews(incidentService);
+				_consoleUI = new ConsoleUI();
 		}
 		public void Run()
 		{
@@ -40,38 +40,10 @@ class ConsoleMenu
 
         """);
 
-						int  menuChoice = MenuSelection();
-						{
+						int menuChoice = MenuSelection();
 
-								bool correct = true;
-								int menuChoice = 0;
 
-								do
-								{
-										Console.Write("Enter a number from the menu: ");
-										try
-										{
-												menuChoice = int.Parse(Console.ReadLine());
-										}
-										catch (FormatException)
-										{
-										}
-
-										if (menuChoice < 1 || menuChoice > 6)
-										{
-												Console.WriteLine("Invalid input - try again");
-												correct = false;
-										}
-										else
-										{
-												correct = true;
-										}
-								} while (correct == false);
-
-								return menuChoice;
-						}
-
-						switch (MenuSelection())
+						switch (menuChoice)
 						{
 								case 1:
 										Console.WriteLine("'Register New Incident' selected");
@@ -107,6 +79,27 @@ class ConsoleMenu
 										running = false;
 										break;
 						}
+				}
+		}
+		// Reads and validates the user's menu selection
+		private static int MenuSelection()
+		{
+				int menuChoice;
+
+				while (true)
+				{
+						Console.Write("Enter a number from the menu: ");
+
+						string? input = Console.ReadLine();
+
+						if (int.TryParse(input, out menuChoice)
+							&& menuChoice >= 1
+							&& menuChoice <= 6)
+						{
+								return menuChoice;
+						}
+
+						Console.WriteLine("Invalid input - try again");
 				}
 		}
 }
