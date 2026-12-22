@@ -1,5 +1,6 @@
 using System;
 using ResQFlow.UI;
+using ResQFlow.Logic;
 
 namespace ResQFlow
 {
@@ -16,7 +17,10 @@ namespace ResQFlow
 						Console.WriteLine("System started successfully.");
 						Console.WriteLine();
 
-						ConsoleMenu.Run(args);
+						UnitService UnitService = new UnitService();
+						UnitViews UnitViews = new UnitViews();
+						ConsoleMenu consoleMenu = new ConsoleMenu(UnitService, UnitViews);
+						consoleMenu.Run();
 
 						Console.WriteLine("Press any key to exit...");
 						Console.ReadKey();
