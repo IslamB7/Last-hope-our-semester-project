@@ -47,12 +47,12 @@ namespace ResQFlow.Logic
 								incidents.Add(incident);
 						}
 
-						//Method that returns list with all the active incidents
+						//Method that returns list with all incidents
 						public List<Incident> GetAllIncidents()
 						{
 								return incidents;
 						}
-
+						//Method that returns list with only the active incidents
 						public List<Incident> GetActiveIncidents()
 						{
 								return incidents.FindAll(i =>
