@@ -42,7 +42,13 @@ public class IncidentViews
             foreach (Incident incident in chosenIncidents) //foreach loop that displays all incidents contained in the list
             {
                 Console.WriteLine("ID: " + incident.Id + " || Priority: " + incident.Priority + " || Status: " + incident.Status + " || Type: " + incident.Type + " || Location: " + incident.Location + " || Description: " + incident.Description);
-            } //the Console.WriteLine combines all properties of an issue in one row
+                //the Console.WriteLine combines all properties of an issue in one row
+                if (incident.AssignedUnits.Count >0)
+                {
+                    string units = string.Join(", ", incident.AssignedUnits.Select(u => u.Name));
+                    Console.WriteLine("\nAssigned units: " + units);
+                }
+            } 
         }
     }
     public void DisplayAllIncidents() //the method to display all three status sections at once
