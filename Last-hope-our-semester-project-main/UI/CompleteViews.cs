@@ -30,6 +30,7 @@ public class CompleteViews
         }
 
         incident.Status = IncidentStatus.Completed;
+        IncidentStorage.SaveCompleted(incident);
         Console.WriteLine($"\nIncident {incident.Id} was completed\n");
 
     }
